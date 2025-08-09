@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="ellipfish_description2">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.075116 0 -0.00079388"
+        rpy="0 0 0" />
+      <mass
+        value="1.0655" />
+      <inertia
+        ixx="0.0014419"
+        ixy="-4.8069E-09"
+        ixz="2.115E-05"
+        iyy="0.0031584"
+        iyz="-2.2733E-08"
+        izz="0.0023552" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="fish_joint2"
+    type="revolute">
+    <origin
+      xyz="-0.13 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="fish_link1" />
+    <child
+      link="fish_link2" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-0.43633"
+      upper="0.43633"
+      effort="20"
+      velocity="20" />
+  </joint>
+  <link
+    name="fish_link1">
+    <inertial>
+      <origin
+        xyz="-0.061252 1.0176E-07 -0.00044015"
+        rpy="0 0 0" />
+      <mass
+        value="0.95478" />
+      <inertia
+        ixx="0.0015262"
+        ixy="-5.7759E-09"
+        ixz="-1.1034E-05"
+        iyy="0.0021668"
+        iyz="7.359E-09"
+        izz="0.0013159" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/fish_link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/fish_link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="fish_joint1"
+    type="revolute">
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="fish_link1" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-0.43633"
+      upper="0.43633"
+      effort="20"
+      velocity="20" />
+  </joint>
+  <link
+    name="fish_link2">
+    <inertial>
+      <origin
+        xyz="-0.040278 1.3914E-07 -0.0010429"
+        rpy="0 0 0" />
+      <mass
+        value="0.2511" />
+      <inertia
+        ixx="0.00057169"
+        ixy="-5.2286E-10"
+        ixz="2.032E-06"
+        iyy="0.00071025"
+        iyz="2.8144E-09"
+        izz="0.00019819" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/fish_link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/fish_link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+</robot>

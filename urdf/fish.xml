@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mujoco model="ellipfish_fish">
+  <compiler angle="radian"/>
+  <!-- 排除所有自碰撞 -->
+  <contact>
+    <exclude body1="base_link" body2="fish_link1"/>
+    <exclude body1="fish_link1" body2="fish_link2"/>
+    <exclude body1="base_link" body2="fish_link2"/>
+  </contact>
+
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1=".1 .2 .3" rgb2=".2 .3 .4" width="100" height="100"/>
+    <material name="grid" texture="grid" texrepeat="8 8" texuniform="true" reflectance=".2"/>
+  </asset>
+
+  <option gravity="0 0 0" density="1000" viscosity="1.0e-3" timestep="1e-3" integrator="implicitfast"/>
+
+  <asset>
+    <mesh name="base_link" content_type="model/stl" file="/home/pan/code/ellipfish_description2/urdf/../meshes/base_link.STL"/>
+    <mesh name="fish_link1" content_type="model/stl" file="/home/pan/code/ellipfish_description2/urdf/../meshes/fish_link1.STL"/>
+    <mesh name="fish_link2" content_type="model/stl" file="/home/pan/code/ellipfish_description2/urdf/../meshes/fish_link2.STL"/>
+  </asset>
+  <worldbody>
+    <light cutoff="30" pos="0 1 1" dir="0 -1 -2"/>
+    <light cutoff="30" pos="0 -1 1" dir="0 1 -2"/>
+    <geom type="plane" size="5 5 .01" pos="0 0 -1" material="grid"/>
+
+    <body name="base_link">
+      <freejoint name="base_free_joint"/>
+      <inertial pos="0.075116 0 -0.00079388" quat="0.494188 0.505744 0.50576 0.494175" mass="1.0655" diaginertia="0.0031584 0.00235569 0.00144141"/>
+      <geom type="mesh" rgba="1 1 1 1" mesh="base_link" group="1" contype="0" conaffinity="0"/>
+      <geom name="base_link_fluid" pos="0.09 0 0" type="ellipsoid" size="0.1 0.04 0.075" rgba="0 0 0 0" fluidshape="ellipsoid" fluidcoef="0.2591 -0.1497 0.2045 1.0 1.0" contype="0" conaffinity="0"/>
+      <body name="fish_link1">
+        <inertial pos="-0.061252 1.0176e-07 -0.00044015" quat="0.706862 0.0184835 0.0184774 0.706869" mass="0.95478" diaginertia="0.0021668 0.00152678 0.00131532"/>
+        <joint name="fish_joint1" pos="0 0 0" axis="0 0 1" range="-0.43633 0.43633" actuatorfrcrange="-20 20"/>
+        <geom type="mesh" rgba="1 1 1 1" mesh="fish_link1" group="1" contype="0" conaffinity="0"/>
+        <geom name="fish_link1_fluid" pos="-0.065 0 0" type="ellipsoid" size="0.075 0.04 0.076" rgba="0 0 0 0" fluidshape="ellipsoid" fluidcoef="0.2591 -0.1497 0.2045 1.0 1.0" contype="0" conaffinity="0"/>
+        <body name="fish_link2" pos="-0.13 0 0">
+          <inertial pos="-0.040278 1.3914e-07 -0.0010429" quat="0.707103 -0.00192146 -0.00192535 0.707105" mass="0.2511" diaginertia="0.00071025 0.000571701 0.000198179"/>
+          <joint name="fish_joint2" pos="0 0 0" axis="0 0 1" range="-0.37633 0.37633" actuatorfrcrange="-20 20"/>
+          <geom type="mesh" rgba="1 1 1 1" mesh="fish_link2" group="1" contype="0" conaffinity="0"/>
+          <geom name="fish_link2_fluid" pos="-0.065 0 0" type="ellipsoid" size="0.075 0.025 0.175" rgba="0 0 0 0" fluidshape="ellipsoid" fluidcoef="0.5 0.25 0.2045 1.5 2.8" contype="0" conaffinity="0"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  
+  <!-- 驱动器定义 -->
+  <actuator>
+    <motor name="fish_joint1_motor" joint="fish_joint1" gear="1" ctrllimited="true" ctrlrange="-20 20"/>
+    <motor name="fish_joint2_motor" joint="fish_joint2" gear="1" ctrllimited="true" ctrlrange="-20 20"/>
+  </actuator>
+</mujoco>
